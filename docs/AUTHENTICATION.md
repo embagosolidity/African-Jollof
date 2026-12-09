@@ -68,3 +68,8 @@ The role helper `requireRole([...])` is available for protected server pages. Fo
 - Never commit `.env`, production credentials, database URLs or signing secrets.
 
 This is a foundation, not a production security certification. Complete the checklist and run automated tests/security review before deploying with real employee data.
+
+
+## Fleet module connection
+
+The Prisma schema also defines the first operational entities: vehicles, drivers, trips, maintenance records and expenses. The protected `/api/fleet/vehicles` endpoint lists vehicles for authenticated staff and permits vehicle creation only for Directors and General Managers. Vehicle creation is validated and recorded in the audit log. Apply a Prisma migration after configuring PostgreSQL to create these tables.
